@@ -4,6 +4,17 @@ All notable changes to plate-map are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [3.0.3] - 2026-11-30
+
+### Fixed
+- Pressing Enter in a widget input no longer submits a surrounding `<form>`.
+  When the widget was placed inside a form with its own submit button (such
+  as an edit page's Save), Enter in a text or numeric field, or on a
+  checkbox in the multiplex "Manage…" dialog, submitted the form and
+  navigated away. Values are still saved as they are typed. Enter in the
+  page's own inputs, and an Enter that completes input-method composition
+  (e.g. Japanese or Chinese text), behave as before.
+
 ## [3.0.2] - 2026-11-30
 
 ### Fixed
