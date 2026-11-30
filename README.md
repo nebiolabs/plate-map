@@ -582,6 +582,19 @@ npm run serve.prod
 `dist/` is committed. CI (`.github/workflows/build.yml`) fails a pull request if the committed `dist/` doesn't match a
 fresh build, so run `npm run build.dist` and commit `dist/` together with any change to `src/`.
 
+## Tests
+The tests run the widget in a real browser (Chromium) with [Playwright](https://playwright.dev/). They load the
+built `dist/` files, the same files published to npm.
+
+- `npm test` rebuilds `dist/` and runs every test.
+- `npm run test:e2e` runs the tests against the current `dist/` without rebuilding.
+- The first time on a new machine, install the browser: `npx playwright install chromium`.
+
+Tests live in `test/e2e/`. `test/e2e/fixture.html` is the page they open: it loads the dependencies and `dist/`, and
+places widgets inside a `<form>`. `test/e2e/server.js` serves the repository to it. CI
+(`.github/workflows/test.yml`) runs the tests on every pull request and on every push to `master`. If a test fails,
+its screenshot and trace are saved in `test-results/`.
+
 ## Releasing
 Releases are published to npm by GitHub Actions (`.github/workflows/release.yml`) when a version tag is pushed. No npm
 login is needed: the package trusts this repository's workflow (npm trusted publishing), and each release carries a

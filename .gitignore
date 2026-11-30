@@ -11,3 +11,7 @@ build
 # Claude Code per-user local files (approved commands can embed credentials)
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+
+# Playwright output
+test-results/
+playwright-report/

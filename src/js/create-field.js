@@ -1300,7 +1300,7 @@ var plateMapWidget = plateMapWidget || {};
           table.find('th').addClass("plate-popout-th");
           table.find('tr').addClass("plate-popout-tr");
           if (!that.readOnly) {
-            let deleteCheckedButton = $("<button class='multiple-field-manage-delete-button'>Delete Checked Items</button>");
+            let deleteCheckedButton = $("<button type='button' class='multiple-field-manage-delete-button'>Delete Checked Items</button>");
             buttonRow.append(deleteCheckedButton);
             deleteCheckedButton.click(function() {
               table.find("input:checked").each(function() {
@@ -1317,7 +1317,7 @@ var plateMapWidget = plateMapWidget || {};
           $("<p/>").text("No " + field.name + " in the selected wells").appendTo(tableArea);
         }
 
-        let cancelButton = $("<button>Cancel</button>");
+        let cancelButton = $("<button type='button'>Cancel</button>");
         buttonRow.append(cancelButton);
         cancelButton.click(killDialog);
 
@@ -1363,7 +1363,7 @@ var plateMapWidget = plateMapWidget || {};
 
       _createDeleteButton: function(field) {
         let that = this;
-        let deleteButton = $("<button/>").addClass("plate-setup-remove-all-button");
+        let deleteButton = $("<button type='button'/>").addClass("plate-setup-remove-all-button");
         deleteButton.id = field.id + "Delete";
         deleteButton.text("Manage " + field.name + "...");
         let buttonContainer = that._createElement("<div></div>").addClass("plate-setup-remove-all-button-container");

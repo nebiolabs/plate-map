@@ -16,7 +16,7 @@ var plateMapWidget = plateMapWidget || {};
         this.overLayButtonContainer = this._createElement("<div></div>").addClass("plate-setup-overlay-button-container");
         this.overLayContainer.append(this.overLayButtonContainer);
 
-        this.clearCriteriaButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.clearCriteriaButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.clearCriteriaButton.text("Clear");
         this.overLayButtonContainer.append(this.clearCriteriaButton);
 
@@ -24,7 +24,7 @@ var plateMapWidget = plateMapWidget || {};
           that.clearCriteria();
         });
 
-        this.copyCriteriaButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.copyCriteriaButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.copyCriteriaButton.text("Copy");
         this.overLayButtonContainer.append(this.copyCriteriaButton);
 
@@ -32,7 +32,7 @@ var plateMapWidget = plateMapWidget || {};
           that.copyCriteria();
         });
 
-        this.pasteCriteriaButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.pasteCriteriaButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.pasteCriteriaButton.text("Paste");
         this.overLayButtonContainer.append(this.pasteCriteriaButton);
 
@@ -40,7 +40,7 @@ var plateMapWidget = plateMapWidget || {};
           that.pasteCriteria();
         });
 
-        this.undoButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.undoButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.undoButton.text("Undo");
         this.overLayButtonContainer.append(this.undoButton);
 
@@ -48,7 +48,7 @@ var plateMapWidget = plateMapWidget || {};
           that.undo();
         });
 
-        this.redoButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.redoButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.redoButton.text("Redo");
         this.overLayButtonContainer.append(this.redoButton);
 
