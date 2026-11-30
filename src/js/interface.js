@@ -45,6 +45,18 @@ var plateMapWidget = plateMapWidget || {};
           that._handleShortcuts(e);
         });
 
+        // In a <form> with a submit button, pressing Enter in a text input
+        // submits the form. Widget inputs save their value as it is typed,
+        // so Enter has nothing to do there; don't let it submit a form the
+        // widget is placed in. An Enter that commits input-method
+        // composition (e.g. Japanese or Chinese text) is left alone.
+        this.container.on("keydown", "input", function(e) {
+          let composing = e.keyCode === 229 || (e.originalEvent && e.originalEvent.isComposing);
+          if (e.key === "Enter" && !composing) {
+            e.preventDefault();
+          }
+        });
+
         this._configureUndoRedoArray();
       },
 
