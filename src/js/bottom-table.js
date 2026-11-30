@@ -59,7 +59,7 @@ var plateMapWidget = plateMapWidget || {};
         let plateIdDiv = this._createElement("<td></td>").addClass(
           "plate-setup-bottom-id",
         );
-        let numberText = this._createElement("<button/>");
+        let numberText = this._createElement("<button type='button'/>");
         numberText.addClass("plate-setup-color-text");
         numberText.text(color);
         plateIdDiv.append(numberText);
@@ -246,7 +246,7 @@ var plateMapWidget = plateMapWidget || {};
         );
 
         // create export csv option
-        let exportButton = $("<button/>").addClass("plate-setup-button");
+        let exportButton = $("<button type='button'/>").addClass("plate-setup-button");
         exportButton.text("Export CSV");
         buttonContainer.append(exportButton);
 
@@ -265,7 +265,7 @@ var plateMapWidget = plateMapWidget || {};
         }
 
         // creat clipboard option, CLipboard is an external js file located in vendor/asset/javascripts
-        let clipboardButton = $("<button/>").addClass("plate-setup-button");
+        let clipboardButton = $("<button type='button'/>").addClass("plate-setup-button");
         clipboardButton.text("Copy To Clipboard");
         buttonContainer.append(clipboardButton);
 

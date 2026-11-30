@@ -523,7 +523,7 @@ var plateMapWidget = plateMapWidget || {};
         let modelTile = this.allTiles[singleStack[0]];
         let row = this._createElement("<tr></tr>");
         let plateIdDiv = this._createElement("<td></td>").addClass("plate-setup-bottom-id");
-        let numberText = this._createElement("<button/>");
+        let numberText = this._createElement("<button type='button'/>");
         numberText.addClass("plate-setup-color-text");
         numberText.text(color);
         plateIdDiv.append(numberText);
@@ -668,7 +668,7 @@ var plateMapWidget = plateMapWidget || {};
         let buttonContainer = $("<div>").addClass("plate-setup-overlay-bottom-button-container");
 
         // create export csv option
-        let exportButton = $("<button/>").addClass("plate-setup-button");
+        let exportButton = $("<button type='button'/>").addClass("plate-setup-button");
         exportButton.text("Export CSV");
         buttonContainer.append(exportButton);
         exportButton.click(function () {
@@ -685,7 +685,7 @@ var plateMapWidget = plateMapWidget || {};
         }
 
         // creat clipboard option, CLipboard is an external js file located in vendor/asset/javascripts
-        let clipboardButton = $("<button/>").addClass("plate-setup-button");
+        let clipboardButton = $("<button type='button'/>").addClass("plate-setup-button");
         clipboardButton.text("Copy To Clipboard");
         buttonContainer.append(clipboardButton);
         let clipboard = new ClipboardJS(clipboardButton.get(0), {
@@ -2022,7 +2022,7 @@ var plateMapWidget = plateMapWidget || {};
           table.find('th').addClass("plate-popout-th");
           table.find('tr').addClass("plate-popout-tr");
           if (!that.readOnly) {
-            let deleteCheckedButton = $("<button class='multiple-field-manage-delete-button'>Delete Checked Items</button>");
+            let deleteCheckedButton = $("<button type='button' class='multiple-field-manage-delete-button'>Delete Checked Items</button>");
             buttonRow.append(deleteCheckedButton);
             deleteCheckedButton.click(function () {
               table.find("input:checked").each(function () {
@@ -2039,7 +2039,7 @@ var plateMapWidget = plateMapWidget || {};
         } else {
           $("<p/>").text("No " + field.name + " in the selected wells").appendTo(tableArea);
         }
-        let cancelButton = $("<button>Cancel</button>");
+        let cancelButton = $("<button type='button'>Cancel</button>");
         buttonRow.append(cancelButton);
         cancelButton.click(killDialog);
         dialogDiv.show();
@@ -2077,7 +2077,7 @@ var plateMapWidget = plateMapWidget || {};
       },
       _createDeleteButton: function (field) {
         let that = this;
-        let deleteButton = $("<button/>").addClass("plate-setup-remove-all-button");
+        let deleteButton = $("<button type='button'/>").addClass("plate-setup-remove-all-button");
         deleteButton.id = field.id + "Delete";
         deleteButton.text("Manage " + field.name + "...");
         let buttonContainer = that._createElement("<div></div>").addClass("plate-setup-remove-all-button-container");
@@ -2423,31 +2423,31 @@ var plateMapWidget = plateMapWidget || {};
         this.overLayContainer.append(this.overLayTextContainer);
         this.overLayButtonContainer = this._createElement("<div></div>").addClass("plate-setup-overlay-button-container");
         this.overLayContainer.append(this.overLayButtonContainer);
-        this.clearCriteriaButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.clearCriteriaButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.clearCriteriaButton.text("Clear");
         this.overLayButtonContainer.append(this.clearCriteriaButton);
         this.clearCriteriaButton.click(function () {
           that.clearCriteria();
         });
-        this.copyCriteriaButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.copyCriteriaButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.copyCriteriaButton.text("Copy");
         this.overLayButtonContainer.append(this.copyCriteriaButton);
         this.copyCriteriaButton.click(function () {
           that.copyCriteria();
         });
-        this.pasteCriteriaButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.pasteCriteriaButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.pasteCriteriaButton.text("Paste");
         this.overLayButtonContainer.append(this.pasteCriteriaButton);
         this.pasteCriteriaButton.click(function () {
           that.pasteCriteria();
         });
-        this.undoButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.undoButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.undoButton.text("Undo");
         this.overLayButtonContainer.append(this.undoButton);
         this.undoButton.click(function () {
           that.undo();
         });
-        this.redoButton = this._createElement("<button />").addClass("plate-setup-button");
+        this.redoButton = this._createElement("<button type='button' />").addClass("plate-setup-button");
         this.redoButton.text("Redo");
         this.overLayButtonContainer.append(this.redoButton);
         this.redoButton.click(function () {
