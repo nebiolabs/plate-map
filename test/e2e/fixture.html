@@ -41,6 +41,22 @@
         document.getElementById('widgets-container').appendChild(el);
         jQuery('#' + id).plateMap(options);
         return id;
+      },
+
+      // Adds controls that belong to the page, not the widget: a text input
+      // and a submit button, as in an app's own edit form. With a submit
+      // button in the form, the browser submits it when Enter is pressed in
+      // a text field ("implicit submission").
+      addHostControls: function () {
+        var form = document.getElementById('host-form');
+        var input = document.createElement('input');
+        input.id = 'host-input';
+        form.appendChild(input);
+        var submit = document.createElement('button');
+        submit.id = 'host-submit';
+        submit.type = 'submit';
+        submit.textContent = 'Save';
+        form.appendChild(submit);
       }
     };
 
