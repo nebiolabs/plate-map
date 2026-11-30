@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  Test page for the Playwright tests. It loads the dependencies in the same
+  order as gulpfile.js, then the built dist/ files, the way a consuming app
+  loads the published package.
+
+  Widgets are created inside a <form>, as in apps that embed the widget in
+  an edit form. The form never navigates: each submit is counted in
+  window.PM.submitCount and cancelled, so a test can check that the widget
+  never submitted the page's form.
+-->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>plate-map test fixture</title>
+  <link rel="stylesheet" href="/node_modules/select2/dist/css/select2.css">
+  <link rel="stylesheet" href="/dist/css/plate-map.css">
+  <script src="/node_modules/jquery/dist/jquery.js"></script>
+  <script src="/node_modules/jquery-ui-dist/jquery-ui.js"></script>
+  <script src="/node_modules/select2/dist/js/select2.js"></script>
+  <script src="/node_modules/svgjs/dist/svg.js"></script>
+  <script src="/node_modules/clipboard/dist/clipboard.js"></script>
+  <script src="/dist/js/plate-map.js"></script>
+</head>
+<body>
+  <form id="host-form" action="/submitted" method="post">
+    <div id="widgets-container"></div>
+  </form>
+
+  <script>
+    window.PM = {
+      submitCount: 0,
+
+      // Creates a widget in its own container inside the form and returns
+      // the container's id. `options` is passed straight to .plateMap().
+      create: function (options) {
+        var id = 'pm-' + Math.random().toString(36).slice(2);
+        var el = document.createElement('div');
+        el.id = id;
+        el.className = 'plate-setup-container';
+        document.getElementById('widgets-container').appendChild(el);
+        jQuery('#' + id).plateMap(options);
+        return id;
+      }
+    };
+
+    document.getElementById('host-form').addEventListener('submit', function (event) {
+      window.PM.submitCount++;
+      event.preventDefault();
+    });
+  </script>
+</body>
+</html>
