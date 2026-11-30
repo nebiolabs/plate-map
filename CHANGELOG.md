@@ -4,6 +4,16 @@ All notable changes to plate-map are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [3.0.2] - 2026-11-30
+
+### Fixed
+- Clicking a widget button no longer submits a surrounding `<form>`. All
+  buttons the widget creates (Clear, Copy, Paste, Undo, Redo, the color-group
+  buttons, Export CSV, Copy To Clipboard, and the multiplex "Manage…" dialog's
+  buttons) are now `type="button"`. Before this, a page that placed the widget
+  inside a form, such as an edit page, was submitted and navigated away when
+  any of them was clicked.
+
 ## [3.0.1] - 2026-10-06
 
 ### Fixed
