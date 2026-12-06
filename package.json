@@ -39,7 +39,7 @@
     "@babel/preset-env": "^8.0.2",
     "@playwright/test": "^1.62.1",
     "browser-sync": "^3.0.4",
-    "del": "^5.0.0",
+    "del": "^9.0.1",
     "gulp": "^5.0.1",
     "gulp-babel": "^8.0.0",
     "gulp-clean-css": "^4.3.0",
